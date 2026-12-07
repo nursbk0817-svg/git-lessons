@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Git: слияние веток — урок 16</title>
+  <style>
+    :root{color-scheme:light;--ink:#172a23;--muted:#64736b;--green:#227a51;--mint:#e1f3e7;--blue:#dcecff;--paper:#f7f5ef;--card:#fff;--line:#dfe6df;--gold:#f5bd50}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}main{width:min(960px,calc(100% - 32px));margin:0 auto;padding:48px 0 64px}.eyebrow{color:var(--green);font-size:.8rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero{padding:32px;border-radius:24px;background:linear-gradient(135deg,#e7f4e9,#e8f0fb)}h1{margin:8px 0 12px;font-size:clamp(2rem,6vw,3.5rem);line-height:1.08;letter-spacing:-.04em}.hero p{max-width:680px;margin:0;color:var(--muted);font-size:1.08rem}.tag{display:inline-block;margin-top:20px;padding:5px 11px;border:1px solid #bbd7c4;border-radius:99px;color:var(--green);font-size:.85rem;font-weight:700}.section{margin-top:28px;padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--card)}h2{margin:0 0 8px;font-size:1.4rem}p{margin:8px 0}.muted{color:var(--muted)}.graph{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.lane{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fbfcfa}.lane h3{margin:0 0 14px;font-size:1rem}.commit{display:flex;align-items:center;gap:10px;margin:10px 0;color:var(--muted);font-size:.9rem}.dot{width:12px;height:12px;border:3px solid var(--green);border-radius:50%;background:white;flex:none}.lane.feature .dot{border-color:#3977c3}.merge{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:0 auto;padding:11px 16px;border-radius:12px;background:var(--mint);color:var(--green);font-weight:750}.merge:before,.merge:after{content:"";width:36px;height:1px;background:#75ad8c}.steps{counter-reset:step;list-style:none;margin:18px 0 0;padding:0}.steps li{counter-increment:step;position:relative;margin:12px 0;padding:0 0 0 42px}.steps li:before{content:counter(step);position:absolute;left:0;top:1px;display:grid;width:28px;height:28px;place-items:center;border-radius:50%;background:var(--mint);color:var(--green);font-weight:800}.commands{overflow:auto;margin:16px 0 0;padding:18px;border-radius:14px;background:#18251f;color:#e3f5e8;font: .92rem/1.8 ui-monospace,SFMono-Regular,Consolas,monospace}.tip{padding:14px 16px;border-left:4px solid var(--gold);border-radius:8px;background:#fff8e6}.footer{margin-top:22px;text-align:center;color:var(--muted);font-size:.9rem}a{color:var(--green)}@media(max-width:620px){main{padding-top:20px}.hero,.section{padding:20px}.graph{grid-template-columns:1fr}.merge{grid-column:1}}
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="eyebrow">Git и GitHub · урок 16</div>
+      <h1>Слияние веток</h1>
+      <p>Ветка позволяет работать над отдельной задачей. Когда изменения готовы, их можно объединить с основной веткой.</p>
+      <span class="tag">Практика: feature → main</span>
+    </header>
+
+    <section class="section" aria-labelledby="graph-title">
+      <h2 id="graph-title">Как сходятся изменения</h2>
+      <p class="muted">Ветка задачи начинается от main. После проверки её изменения попадают обратно в main.</p>
+      <div class="graph" aria-label="Схема слияния веток">
+        <div class="lane">
+          <h3>main</h3>
+          <div class="commit"><span class="dot"></span><span>Коммит A · исходная версия</span></div>
+          <div class="commit"><span class="dot"></span><span>Коммит C · результат слияния</span></div>
+        </div>
+        <div class="lane feature">
+          <h3>feature/header</h3>
+          <div class="commit"><span class="dot"></span><span>Коммит B · новая шапка</span></div>
+          <div class="commit"><span class="dot"></span><span>Изменение готово к объединению</span></div>
+        </div>
+        <div class="merge">Коммит B объединён с main</div>
+      </div>
+      <p class="tip"><strong>Идея:</strong> Git сохраняет изменения в истории. Если обе ветки меняли одни и те же строки по-разному, появится конфликт, который нужно разрешить вручную.</p>
+    </section>
+
+    <section class="section" aria-labelledby="steps-title">
+      <h2 id="steps-title">Повтори шаги в своём репозитории</h2>
+      <ol class="steps">
+        <li>Перейди в основную ветку и создай отдельную ветку для задачи.</li>
+        <li>Измени файл, добавь изменение в индекс и создай коммит.</li>
+        <li>Вернись в main и объедини готовую ветку.</li>
+        <li>Проверь историю и отправь результат на GitHub.</li>
+      </ol>
+      <pre class="commands"><code>git switch main
+git switch -c feature/header
+# внеси изменение в файл
+git add .
+git commit -m "Add page header"
+git switch main
+git merge feature/header
+git log --oneline --graph --all
+git push origin main</code></pre>
+    </section>
+
+    <p class="footer">Учебная демонстрация к <a href="../README.md">проекту Git и GitHub</a>.</p>
+  </main>
+</body>
+</html>
